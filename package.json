@@ -1,0 +1,28 @@
+{
+  "name": "apumia-verify",
+  "version": "1.0.0",
+  "description": "Zero-PII SHA-256 file notary, Ed25519 proof verifier & GitHub README badge generator for APUMIA Deterministic Verifier.",
+  "bin": {
+    "apumia-verify": "bin/cli.js"
+  },
+  "keywords": [
+    "notary",
+    "sha256",
+    "ed25519",
+    "mcp",
+    "zero-pii",
+    "verification",
+    "w3c-did",
+    "audit"
+  ],
+  "author": "APUMIA",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apumiaaifund/apumia-transparency-log.git"
+  },
+  "homepage": "https://apumia.space",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
