@@ -7,19 +7,19 @@ Zero-PII local file sealer, W3C `Ed25519` proof verifier, and GitHub README badg
 Seal any build artifact, contract, or dataset locally (the file never leaves your machine):
 
 ```bash
-npx apumia-verify seal ./release.zip
+npx github:apumiaaifund/apumia-verify seal ./release.zip
 ```
 
 Verify an existing file or `SHA-256` digest:
 
 ```bash
-npx apumia-verify verify ./release.zip
+npx github:apumiaaifund/apumia-verify verify ./release.zip
 ```
 
 Get the 4-line MCP configuration for Claude Desktop / Cursor:
 
 ```bash
-npx apumia-verify mcp
+npx github:apumiaaifund/apumia-verify mcp
 ```
 
 ## License
