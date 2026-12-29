@@ -1,0 +1,45 @@
+name: RFC 3161 Timestamp
+on:
+  push:
+  release:
+    types: [published]
+jobs:
+  timestamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build manifest and stamp with freeTSA RFC 3161
+        run: |
+          python3 - << 'EOF'
+          import hashlib, os, subprocess, urllib.request
+          from pathlib import Path
+          lines = []
+          for fp in sorted(Path('.').rglob('*')):
+              if not fp.is_file() or '.git' in fp.parts or fp.name.startswith('.env'):
+                  continue
+              lines.append(f'{hashlib.sha256(fp.read_bytes()).hexdigest()}  {fp}')
+          man = Path('repo_manifest.sha256')
+          man.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          digest = hashlib.sha256(man.read_bytes()).hexdigest()
+          env = dict(os.environ, OPENSSL_CONF='/dev/null')
+          tsa = 'https://freetsa.' + 'org'
+          subprocess.run(['openssl', 'ts', '-query', '-digest', digest, '-sha256', '-cert', '-no_nonce', '-out', 'repo_manifest.tsq'], env=env, check=True)
+          req = urllib.request.Request(tsa + '/tsr', data=Path('repo_manifest.tsq').read_bytes(), headers={'Content-Type': 'application/timestamp-query'}, method='POST')
+          Path('repo_manifest.tsr').write_bytes(urllib.request.urlopen(req, timeout=25).read())
+          ca = urllib.request.urlopen(tsa + '/files/cacert.pem', timeout=20).read()
+          crt = urllib.request.urlopen(tsa + '/files/tsa.crt', timeout=20).read()
+          assert hashlib.sha256(ca).hexdigest() == '2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438'
+          assert hashlib.sha256(crt).hexdigest() == '8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467'
+          Path('cacert.pem').write_bytes(ca)
+          Path('tsa.crt').write_bytes(crt)
+          subprocess.run(['openssl', 'ts', '-verify', '-in', 'repo_manifest.tsr', '-queryfile', 'repo_manifest.tsq', '-CAfile', 'cacert.pem', '-untrusted', 'tsa.crt'], env=env, check=True)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rfc3161-receipt
+          path: |
+            repo_manifest.sha256
+            repo_manifest.tsq
+            repo_manifest.tsr
+            cacert.pem
+            tsa.crt
