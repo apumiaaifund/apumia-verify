@@ -1,5 +1,7 @@
 # APUMIA fact_attestation — Integrator Quickstart
 
+> Not a standard. Fast exact checks, permanent proof.
+
 Deterministic external-fact verification under `https://apumia.space` without LLM guessing, tokens, or client deposits.
 
 - **Free window:** `2027-01-01` through `2027-06-30` (`free_window_2027h1`, `daily_quota = 50` per API key, global cap `500`/day).
