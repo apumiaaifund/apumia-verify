@@ -1,5 +1,7 @@
 # apumia-verify
 
+> Not a standard. Fast exact checks, permanent proof.
+
 Zero-PII local file sealer, W3C `Ed25519` proof verifier, and GitHub README badge generator powered by [APUMIA Deterministic Verifier](https://apumia.space).
 
 ## Quick Start (No Installation Needed)
